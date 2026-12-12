@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Core Java Interview Questions 2025</title>
+<style>
+  :root {
+    --primary: #1a1a2e;
+    --accent: #e94560;
+    --accent2: #0f3460;
+    --accent3: #16213e;
+    --gold: #f5a623;
+    --green: #27ae60;
+    --blue: #2980b9;
+    --purple: #8e44ad;
+    --teal: #16a085;
+    --orange: #e67e22;
+    --white: #ffffff;
+    --light: #f0f4f8;
+    --gray: #6c757d;
+    --card-bg: #ffffff;
+    --text: #2d3748;
+    --code-bg: #1a1a2e;
+    --code-text: #a8ff78;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e94560' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #e94560, #c0392b);
+    color: white;
+    padding: 6px 20px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .hero h1 span { color: #e94560; }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 30px;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 14px 24px;
+    border-radius: 12px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+  .stat-num { font-size: 1.8rem; font-weight: 900; color: #e94560; }
+  .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* CATEGORY NAV */
+  .category-nav {
+    background: var(--accent3);
+    padding: 20px 40px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-bottom: 2px solid #e94560;
+  }
+  .cat-btn {
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.08);
+  }
+  .cat-btn:hover { color: white; border-color: #e94560; background: rgba(233,69,96,0.2); }
+
+  /* MAIN */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px; }
+
+  /* SECTION */
+  .section {
+    margin-bottom: 50px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 18px 24px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .section-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    background: rgba(255,255,255,0.2);
+  }
+  .section-title { font-size: 1.5rem; font-weight: 800; color: white; }
+  .section-subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-top: 2px; }
+  .section-count {
+    margin-left: auto;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .s1 { background: linear-gradient(135deg, #1a1a2e, #2c3e80); }
+  .s2 { background: linear-gradient(135deg, #1a2a1a, #1e7e34); }
+  .s3 { background: linear-gradient(135deg, #2a1a2a, #7e1e7e); }
+  .s4 { background: linear-gradient(135deg, #2a1a1a, #7e2e1e); }
+  .s5 { background: linear-gradient(135deg, #1a2a2a, #1e7e7e); }
+  .s6 { background: linear-gradient(135deg, #2a2a1a, #7e6e1e); }
+  .s7 { background: linear-gradient(135deg, #1a1a2e, #4e1e7e); }
+
+  /* CARD */
+  .card {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.2); }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 22px;
+    cursor: pointer;
+    user-select: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .card-header:hover { background: #fafafa; }
+  .card.open .card-header { border-bottom-color: #e9ecef; }
+
+  .q-num {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+  }
+  .q-text { font-size: 1rem; font-weight: 700; color: var(--primary); flex: 1; line-height: 1.4; }
+  .q-badge {
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+    flex-shrink: 0;
+  }
+  .badge-hot { background: #fff0f0; color: #e94560; }
+  .badge-mid { background: #fff8e1; color: #f57c00; }
+  .badge-adv { background: #e8f5e9; color: #388e3c; }
+  .badge-new { background: #e3f2fd; color: #1976d2; }
+
+  .toggle-icon {
+    font-size: 20px; color: #adb5bd;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .card.open .toggle-icon { transform: rotate(45deg); }
+
+  .card-body {
+    display: none;
+    padding: 22px;
+    background: #fafafa;
+  }
+  .card.open .card-body { display: block; }
+
+  /* ANSWER CONTENT */
+  .answer-text { font-size: 0.95rem; line-height: 1.8; color: #444; margin-bottom: 16px; }
+  .answer-text strong { color: var(--primary); }
+
+  /* VISUAL DIAGRAM */
+  .diagram {
+    background: var(--code-bg);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+    overflow-x: auto;
+  }
+  .diagram svg { display: block; margin: 0 auto; }
+
+  /* CODE BLOCK */
+  .code-block {
+    background: #1a1a2e;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+  .code-header {
+    background: #2d2d5e;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .code-dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; }
+  .dot-yellow { background: #febc2e; }
+  .dot-green { background: #28c840; }
+  .code-lang { margin-left: auto; color: #888; font-size: 12px; font-family: monospace; }
+  pre {
+    padding: 16px;
+    color: #a8ff78;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .kw { color: #ff79c6; }
+  .str { color: #f1fa8c; }
+  .cm { color: #6272a4; }
+  .num { color: #bd93f9; }
+  .cls { color: #8be9fd; }
+  .fn { color: #50fa7b; }
+  .ann { color: #ffb86c; }
+
+  /* KEY POINTS */
+  .key-points {
+    background: linear-gradient(135deg, #e8f5e9, #f3e5f5);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0;
+  }
+  .key-points h4 { color: #2e7d32; font-size: 0.85rem; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+  .key-points ul { padding-left: 20px; }
+  .key-points li { font-size: 0.9rem; color: #444; margin-bottom: 6px; line-height: 1.5; }
+
+  /* COMPARISON TABLE */
+  .compare-table { width: 100%; border-collapse: collapse; margin: 14px 0; border-radius: 10px; overflow: hidden; }
+  .compare-table th { background: var(--primary); color: white; padding: 12px 16px; text-align: left; font-size: 13px; }
+  .compare-table td { padding: 11px 16px; font-size: 13px; border-bottom: 1px solid #e9ecef; }
+  .compare-table tr:nth-child(even) td { background: #f8f9fa; }
+  .compare-table td:first-child { font-weight: 700; color: var(--primary); }
+
+  /* TIPS */
+  .tip-box {
+    border-left: 4px solid #f5a623;
+    background: #fffbf0;
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 0.9rem;
+    color: #5d4037;
+  }
+  .tip-box strong { color: #e65100; }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 30px;
+    font-size: 13px;
+  }
+  footer strong { color: #e94560; }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 4px;
+    border-radius: 2px;
+    margin: 14px 0;
+    background: #eee;
+    overflow: hidden;
+  }
+  .progress-fill { height: 100%; border-radius: 2px; transition: width 0.8s ease; }
+
+  /* CHIP */
+  .chip {
+    display: inline-block;
+    padding: 3px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px; }
+    .category-nav { padding: 16px 20px; }
+    .container { padding: 24px 12px; }
+    .q-text { font-size: 0.9rem; }
+    .q-badge { display: none; }
+  }
+
+  /* SCROLL TOP */
+  .scroll-top {
+    position: fixed;
+    bottom: 30px; right: 30px;
+    width: 44px; height: 44px;
+    background: #e94560;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 14px rgba(233,69,96,0.5);
+    z-index: 99;
+  }
+
+  /* MEMORY MODEL VISUAL */
+  .mem-visual {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin: 14px 0;
+  }
+  .mem-box {
+    flex: 1; min-width: 160px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+  .mem-header {
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 14px;
+    color: white;
+    text-align: center;
+  }
+  .mem-item {
+    padding: 8px 14px;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mem-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🔥 2025 Edition</div>
+  <h1>Core <span>Java</span> Interview<br>Questions & Answers</h1>
+  <p>The most frequently asked questions across top companies — with visual diagrams, code examples, and in-depth explanations</p>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Questions</div></div>
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Categories</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Visual</div></div>
+    <div class="stat"><div class="stat-num">2025</div><div class="stat-label">Updated</div></div>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<div class="category-nav">
+  <a class="cat-btn" href="#oops">☕ OOP Concepts</a>
+  <a class="cat-btn" href="#jvm">⚙️ JVM & Memory</a>
+  <a class="cat-btn" href="#collections">📦 Collections</a>
+  <a class="cat-btn" href="#exceptions">⚠️ Exceptions</a>
+  <a class="cat-btn" href="#multithreading">🔄 Multithreading</a>
+  <a class="cat-btn" href="#java8">🚀 Java 8+</a>
+  <a class="cat-btn" href="#strings">🔤 Strings</a>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════ 1. OOP -->
+<div class="section" id="oops">
+  <div class="section-header s1">
+    <div class="section-icon">☕</div>
+    <div>
+      <div class="section-title">OOP Concepts</div>
+      <div class="section-subtitle">Pillars of Java — most asked in every interview</div>
+    </div>
+    <div class="section-count">10 Q</div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="card open" id="q1">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e94560,#c0392b)">1</div>
+      <div class="q-text">What are the 4 pillars of OOP? Explain each with example.</div>
+      <span class="q-badge badge-hot">🔥 Most Asked</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">The four pillars of Object-Oriented Programming are the foundation of Java design:</div>
+      <!-- SVG Visual -->
+      <div class="diagram">
+        <svg viewBox="0 0 700 200" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:700px">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e94560"/><stop offset="100%" stop-color="#c0392b"/></linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#27ae60"/><stop offset="100%" stop-color="#1e8449"/></linearGradient>
+            <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#8e44ad"/><stop offset="100%" stop-color="#6c3483"/></linearGradient>
+            <linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2980b9"/><stop offset="100%" stop-color="#1a5276"/></linearGradient>
+          </defs>
+          <!-- Encapsulation -->
+          <rect x="10" y="20" width="155" height="160" rx="14" fill="url(#g1)"/>
+          <text x="87" y="50" text-anchor="middle" fill="white" font-size="28">🔒</text>
+          <text x="87" y="78" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Encapsulation</text>
+          <text x="87" y="100" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">Hiding data using</text>
+          <text x="87" y="118" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">private fields +</text>
+          <text x="87" y="136" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">getters/setters</text>
+          <!-- Inheritance -->
+          <rect x="178" y="20" width="155" height="160" rx="14" fill="url(#g2)"/>
+          <text x="255" y="50" text-anchor="middle" fill="white" font-size="28">🧬</text>
+          <text x="255" y="78" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Inheritance</text>
+          <text x="255" y="100" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">Child class acquires</text>
+          <text x="255" y="118" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">properties of parent</text>
+          <text x="255" y="136" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">using 'extends'</text>
+          <!-- Polymorphism -->
+          <rect x="346" y="20" width="155" height="160" rx="14" fill="url(#g3)"/>
+          <text x="423" y="50" text-anchor="middle" fill="white" font-size="28">🎭</text>
+          <text x="423" y="78" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Polymorphism</text>
+          <text x="423" y="100" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">One interface,</text>
+          <text x="423" y="118" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">many forms</text>
+          <text x="423" y="136" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">(override/overload)</text>
+          <!-- Abstraction -->
+          <rect x="514" y="20" width="155" height="160" rx="14" fill="url(#g4)"/>
+          <text x="591" y="50" text-anchor="middle" fill="white" font-size="28">🎨</text>
+          <text x="591" y="78" text-anchor="middle" fill="white" font-weight="bold" font-size="14">Abstraction</text>
+          <text x="591" y="100" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">Hide complexity,</text>
+          <text x="591" y="118" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">show only essentials</text>
+          <text x="591" y="136" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="11">(abstract/interface)</text>
+        </svg>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre><span class="cm">// 1. ENCAPSULATION - data hiding</span>
+<span class="kw">class</span> <span class="cls">BankAccount</span> {
+    <span class="kw">private double</span> balance; <span class="cm">// hidden</span>
+    <span class="kw">public double</span> <span class="fn">getBalance</span>() { <span class="kw">return</span> balance; }
+}
+
+<span class="cm">// 2. INHERITANCE - reuse</span>
+<span class="kw">class</span> <span class="cls">Animal</span> { <span class="kw">void</span> <span class="fn">eat</span>() { System.out.println(<span class="str">"eats"</span>); } }
+<span class="kw">class</span> <span class="cls">Dog</span> <span class="kw">extends</span> <span class="cls">Animal</span> { <span class="kw">void</span> <span class="fn">bark</span>() { System.out.println(<span class="str">"barks"</span>); } }
+
+<span class="cm">// 3. POLYMORPHISM - many forms</span>
+<span class="cls">Animal</span> a = <span class="kw">new</span> <span class="cls">Dog</span>(); <span class="cm">// runtime polymorphism</span>
+
+<span class="cm">// 4. ABSTRACTION - hide impl</span>
+<span class="kw">abstract class</span> <span class="cls">Shape</span> { <span class="kw">abstract double</span> <span class="fn">area</span>(); }
+<span class="kw">class</span> <span class="cls">Circle</span> <span class="kw">extends</span> <span class="cls">Shape</span> { <span class="kw">double</span> <span class="fn">area</span>() { <span class="kw">return</span> Math.PI * r * r; } }</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="card" id="q2">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e94560,#c0392b)">2</div>
+      <div class="q-text">Difference between Abstract Class and Interface?</div>
+      <span class="q-badge badge-hot">🔥 Most Asked</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">This is one of the <strong>most asked</strong> Core Java questions. Here's a clear breakdown:</div>
+      <table class="compare-table">
+        <tr><th>Feature</th><th>Abstract Class</th><th>Interface</th></tr>
+        <tr><td>Keyword</td><td>abstract class</td><td>interface</td></tr>
+        <tr><td>Methods</td><td>Abstract + Concrete</td><td>Abstract + Default + Static (Java 8+)</td></tr>
+        <tr><td>Variables</td><td>Any type</td><td>public static final only</td></tr>
+        <tr><td>Constructor</td><td>✅ Yes</td><td>❌ No</td></tr>
+        <tr><td>Multiple Inheritance</td><td>❌ No</td><td>✅ Yes (implements multiple)</td></tr>
+        <tr><td>Access Modifiers</td><td>Any</td><td>public only</td></tr>
+        <tr><td>When to use</td><td>Shared state/behavior</td><td>Contract / API definition</td></tr>
+      </table>
+      <div class="tip-box"><strong>💡 Rule of Thumb:</strong> Use <em>abstract class</em> for "is-a" relationships with shared code. Use <em>interface</em> for capability contracts (Serializable, Runnable, Comparable).</div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="card" id="q3">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e94560,#c0392b)">3</div>
+      <div class="q-text">What is the difference between Overloading and Overriding?</div>
+      <span class="q-badge badge-hot">🔥 Most Asked</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 680 160" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <!-- Overloading -->
+          <rect x="10" y="10" width="310" height="140" rx="12" fill="#1a1a2e" stroke="#8e44ad" stroke-width="2"/>
+          <text x="165" y="38" text-anchor="middle" fill="#8e44ad" font-weight="bold" font-size="15">Method Overloading</text>
+          <text x="165" y="60" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">(Compile-time Polymorphism)</text>
+          <text x="165" y="85" text-anchor="middle" fill="#a8ff78" font-size="12" font-family="monospace">add(int a, int b)</text>
+          <text x="165" y="107" text-anchor="middle" fill="#a8ff78" font-size="12" font-family="monospace">add(double a, double b)</text>
+          <text x="165" y="129" text-anchor="middle" fill="#a8ff78" font-size="12" font-family="monospace">add(int a, int b, int c)</text>
+          <text x="165" y="148" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">Same class, different params</text>
+          <!-- Overriding -->
+          <rect x="360" y="10" width="310" height="140" rx="12" fill="#1a1a2e" stroke="#27ae60" stroke-width="2"/>
+          <text x="515" y="38" text-anchor="middle" fill="#27ae60" font-weight="bold" font-size="15">Method Overriding</text>
+          <text x="515" y="60" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="11">(Runtime Polymorphism)</text>
+          <text x="515" y="82" text-anchor="middle" fill="#ffb86c" font-size="11">Parent: void sound() { "generic" }</text>
+          <text x="515" y="104" text-anchor="middle" fill="#a8ff78" font-size="11">Child: void sound() { "woof" }</text>
+          <text x="515" y="126" text-anchor="middle" fill="#50fa7b" font-size="12">@Override annotation</text>
+          <text x="515" y="148" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">Different class, same signature</text>
+        </svg>
+      </div>
+      <table class="compare-table">
+        <tr><th>Aspect</th><th>Overloading</th><th>Overriding</th></tr>
+        <tr><td>Binding</td><td>Compile-time (Static)</td><td>Runtime (Dynamic)</td></tr>
+        <tr><td>Class</td><td>Same class</td><td>Parent-Child classes</td></tr>
+        <tr><td>Return type</td><td>Can differ</td><td>Must be same (or covariant)</td></tr>
+        <tr><td>static/private</td><td>Can overload</td><td>Cannot override</td></tr>
+        <tr><td>Annotation</td><td>None needed</td><td>@Override recommended</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="card" id="q4">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e94560,#c0392b)">4</div>
+      <div class="q-text">What is the difference between == and .equals() in Java?</div>
+      <span class="q-badge badge-hot">🔥 Must Know</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text"><strong>==</strong> compares <em>references</em> (memory addresses). <strong>.equals()</strong> compares <em>values/content</em>.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre>String s1 = <span class="kw">new</span> String(<span class="str">"hello"</span>);
+String s2 = <span class="kw">new</span> String(<span class="str">"hello"</span>);
+
+System.out.println(s1 == s2);        <span class="cm">// false (different objects)</span>
+System.out.println(s1.equals(s2));   <span class="cm">// true  (same content)</span>
+
+<span class="cm">// String Pool - Literal comparison</span>
+String s3 = <span class="str">"hello"</span>;
+String s4 = <span class="str">"hello"</span>;
+System.out.println(s3 == s4);        <span class="cm">// true  (same pool reference)</span></pre>
+      </div>
+      <div class="tip-box"><strong>💡 Interview Tip:</strong> Always override <code>equals()</code> along with <code>hashCode()</code>. The contract: if <code>a.equals(b)</code> then <code>a.hashCode() == b.hashCode()</code>.</div>
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="card" id="q5">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e94560,#c0392b)">5</div>
+      <div class="q-text">What is the difference between 'this' and 'super' keywords?</div>
+      <span class="q-badge badge-mid">⭐ Common</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Keyword</th><th>this</th><th>super</th></tr>
+        <tr><td>Refers to</td><td>Current class instance</td><td>Parent class instance</td></tr>
+        <tr><td>Constructor call</td><td>this() — same class</td><td>super() — parent class</td></tr>
+        <tr><td>Method call</td><td>this.method()</td><td>super.method()</td></tr>
+        <tr><td>Field access</td><td>this.field</td><td>super.field</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre><span class="kw">class</span> <span class="cls">Employee</span> {
+    String name;
+    <span class="fn">Employee</span>(String name) { <span class="kw">this</span>.name = name; } <span class="cm">// 'this' disambiguates</span>
+}
+<span class="kw">class</span> <span class="cls">Manager</span> <span class="kw">extends</span> <span class="cls">Employee</span> {
+    <span class="fn">Manager</span>(String name) { <span class="kw">super</span>(name); } <span class="cm">// call parent constructor</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end OOP section -->
+
+<!-- ═══════════════════════════════════════ 2. JVM & Memory -->
+<div class="section" id="jvm">
+  <div class="section-header s2">
+    <div class="section-icon">⚙️</div>
+    <div>
+      <div class="section-title">JVM & Memory Management</div>
+      <div class="section-subtitle">Architecture, Stack vs Heap, GC — heavily tested</div>
+    </div>
+    <div class="section-count">8 Q</div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="card" id="q6">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#27ae60,#1e8449)">6</div>
+      <div class="q-text">Explain JDK vs JRE vs JVM — what's the difference?</div>
+      <span class="q-badge badge-hot">🔥 Classic</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <!-- JDK outer -->
+          <rect x="10" y="10" width="660" height="170" rx="14" fill="#1a2a1a" stroke="#27ae60" stroke-width="2" stroke-dasharray="6,3"/>
+          <text x="340" y="32" text-anchor="middle" fill="#27ae60" font-weight="bold" font-size="15">JDK — Java Development Kit (For Developers)</text>
+          <!-- Tools outside JRE -->
+          <rect x="20" y="42" width="120" height="128" rx="10" fill="#1e3a1e" stroke="#52be80" stroke-width="1"/>
+          <text x="80" y="62" text-anchor="middle" fill="#52be80" font-weight="bold" font-size="11">Dev Tools</text>
+          <text x="80" y="82" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">javac</text>
+          <text x="80" y="98" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">javadoc</text>
+          <text x="80" y="114" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">jar</text>
+          <text x="80" y="130" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">jdb (debugger)</text>
+          <text x="80" y="146" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">jps, jstat</text>
+          <!-- JRE -->
+          <rect x="155" y="42" width="505" height="128" rx="10" fill="#142a14" stroke="#82e0aa" stroke-width="1.5"/>
+          <text x="407" y="62" text-anchor="middle" fill="#82e0aa" font-weight="bold" font-size="13">JRE — Java Runtime Environment (For Running)</text>
+          <!-- Java Libraries -->
+          <rect x="165" y="72" width="150" height="88" rx="8" fill="#1e3a1e"/>
+          <text x="240" y="92" text-anchor="middle" fill="#a9dfbf" font-size="11" font-weight="bold">Java Libraries</text>
+          <text x="240" y="110" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">java.lang, java.util</text>
+          <text x="240" y="126" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">java.io, java.net</text>
+          <text x="240" y="142" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">java.sql, etc.</text>
+          <!-- JVM -->
+          <rect x="330" y="72" width="320" height="88" rx="8" fill="#0f1e0f" stroke="#2ecc71" stroke-width="1"/>
+          <text x="490" y="92" text-anchor="middle" fill="#2ecc71" font-size="12" font-weight="bold">JVM — Java Virtual Machine</text>
+          <text x="490" y="112" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">ClassLoader → Bytecode Verifier → Interpreter</text>
+          <text x="490" y="130" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">JIT Compiler → Garbage Collector</text>
+          <text x="490" y="148" text-anchor="middle" fill="#2ecc71" font-size="10">Platform-specific (Windows/Linux/Mac)</text>
+        </svg>
+      </div>
+      <div class="key-points">
+        <h4>🔑 Key Takeaways</h4>
+        <ul>
+          <li><strong>JVM</strong> — Executes bytecode; platform-specific; enables "Write Once, Run Anywhere"</li>
+          <li><strong>JRE</strong> = JVM + Java class libraries; needed to <em>run</em> Java apps</li>
+          <li><strong>JDK</strong> = JRE + development tools (javac, javadoc); needed to <em>develop</em> Java apps</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="card" id="q7">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#27ae60,#1e8449)">7</div>
+      <div class="q-text">What is Stack vs Heap memory in Java?</div>
+      <span class="q-badge badge-hot">🔥 Most Asked</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="mem-visual">
+        <div class="mem-box">
+          <div class="mem-header" style="background:linear-gradient(135deg,#e94560,#c0392b)">📚 STACK MEMORY</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#e94560"></div>Primitive variables (int, boolean)</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#e94560"></div>Method call frames</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#e94560"></div>References to Heap objects</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#e94560"></div>Thread-specific (1 per thread)</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#e94560"></div>LIFO order, auto-managed</div>
+          <div class="mem-item" style="background:#fff0f0;"><strong style="color:#c0392b">StackOverflowError</strong> on overflow</div>
+        </div>
+        <div class="mem-box">
+          <div class="mem-header" style="background:linear-gradient(135deg,#27ae60,#1e8449)">🏔️ HEAP MEMORY</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#27ae60"></div>Objects (new keyword)</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#27ae60"></div>Instance variables</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#27ae60"></div>Static variables</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#27ae60"></div>Shared across all threads</div>
+          <div class="mem-item"><div class="mem-dot" style="background:#27ae60"></div>Managed by GC</div>
+          <div class="mem-item" style="background:#f0fff0;"><strong style="color:#1e8449">OutOfMemoryError</strong> on overflow</div>
+        </div>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Memory Allocation</div></div>
+        <pre><span class="kw">public void</span> <span class="fn">method</span>() {
+    <span class="kw">int</span> x = <span class="num">10</span>;           <span class="cm">// Stack: primitive value</span>
+    String s = <span class="str">"hello"</span>;  <span class="cm">// Stack: reference, Heap: String object</span>
+    Dog d = <span class="kw">new</span> <span class="cls">Dog</span>();  <span class="cm">// Stack: ref 'd', Heap: Dog object</span>
+}                        <span class="cm">// Stack frame popped; Dog eligible for GC</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="card" id="q8">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#27ae60,#1e8449)">8</div>
+      <div class="q-text">What is Garbage Collection in Java? How does it work?</div>
+      <span class="q-badge badge-mid">⭐ Common</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">Garbage Collection (GC) automatically reclaims memory used by objects that are no longer reachable from any live thread or static reference.</div>
+      <div class="diagram">
+        <svg viewBox="0 0 680 130" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <rect x="10" y="10" width="660" height="110" rx="12" fill="#0d1a0d"/>
+          <text x="340" y="34" text-anchor="middle" fill="#82e0aa" font-weight="bold" font-size="13">Java Heap — Generational GC</text>
+          <!-- Eden -->
+          <rect x="20" y="45" width="180" height="65" rx="8" fill="#1e4a1e" stroke="#52be80" stroke-width="1.5"/>
+          <text x="110" y="68" text-anchor="middle" fill="#52be80" font-weight="bold" font-size="12">Eden Space</text>
+          <text x="110" y="87" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">New Objects Born</text>
+          <text x="110" y="103" text-anchor="middle" fill="#e94560" font-size="10">Minor GC frequent</text>
+          <!-- Arrow -->
+          <text x="212" y="78" fill="#f5a623" font-size="20">→</text>
+          <!-- Survivor -->
+          <rect x="228" y="45" width="170" height="65" rx="8" fill="#1a3a1a" stroke="#82e0aa" stroke-width="1.5"/>
+          <text x="313" y="68" text-anchor="middle" fill="#82e0aa" font-weight="bold" font-size="12">Survivor (S0/S1)</text>
+          <text x="313" y="87" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Survived Minor GC</text>
+          <text x="313" y="103" text-anchor="middle" fill="#f5a623" font-size="10">Age counter increments</text>
+          <!-- Arrow -->
+          <text x="410" y="78" fill="#f5a623" font-size="20">→</text>
+          <!-- Old Gen -->
+          <rect x="436" y="45" width="230" height="65" rx="8" fill="#142814" stroke="#2ecc71" stroke-width="2"/>
+          <text x="551" y="68" text-anchor="middle" fill="#2ecc71" font-weight="bold" font-size="12">Old Generation (Tenured)</text>
+          <text x="551" y="87" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">Long-lived objects (age≥15)</text>
+          <text x="551" y="103" text-anchor="middle" fill="#e94560" font-size="10">Major GC (expensive)</text>
+        </svg>
+      </div>
+      <div class="key-points">
+        <h4>🔑 GC Algorithms</h4>
+        <ul>
+          <li><strong>Serial GC</strong> — Single-threaded, small applications</li>
+          <li><strong>Parallel GC</strong> — Multi-threaded, default in Java 8</li>
+          <li><strong>G1 GC</strong> — Balanced, default Java 9+; divides heap into regions</li>
+          <li><strong>ZGC / Shenandoah</strong> — Ultra-low pause time, Java 11+</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q9 final/finally/finalize -->
+  <div class="card" id="q9">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#27ae60,#1e8449)">9</div>
+      <div class="q-text">What is the difference between final, finally, and finalize?</div>
+      <span class="q-badge badge-hot">🔥 Tricky</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Keyword</th><th>Type</th><th>Purpose</th><th>Example</th></tr>
+        <tr><td>final</td><td>Modifier</td><td>Prevent change (variable/method/class)</td><td>final int x = 10;</td></tr>
+        <tr><td>finally</td><td>Block</td><td>Always executes after try-catch (cleanup)</td><td>finally { conn.close(); }</td></tr>
+        <tr><td>finalize()</td><td>Method</td><td>Called by GC before object is destroyed (deprecated Java 9)</td><td>protected void finalize(){}</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre><span class="kw">final</span> <span class="kw">class</span> <span class="cls">Constants</span> {           <span class="cm">// Cannot be extended</span>
+    <span class="kw">final int</span> MAX = <span class="num">100</span>;            <span class="cm">// Cannot be reassigned</span>
+    <span class="kw">final void</span> <span class="fn">print</span>() {}           <span class="cm">// Cannot be overridden</span>
+}
+
+<span class="kw">try</span> {
+    <span class="cm">// risky code</span>
+} <span class="kw">catch</span>(Exception e) {
+    <span class="cm">// handle</span>
+} <span class="kw">finally</span> {
+    <span class="cm">// ALWAYS runs — even with return/exception</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end JVM section -->
+
+<!-- ═══════════════════════════════════════ 3. Collections -->
+<div class="section" id="collections">
+  <div class="section-header s3">
+    <div class="section-icon">📦</div>
+    <div>
+      <div class="section-title">Collections Framework</div>
+      <div class="section-subtitle">List, Map, Set, Queue — critical for every Java role</div>
+    </div>
+    <div class="section-count">9 Q</div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="card" id="q10">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">10</div>
+      <div class="q-text">Explain the Java Collections Framework hierarchy.</div>
+      <span class="q-badge badge-hot">🔥 Must Know</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 700 280" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:700px">
+          <!-- Iterable -->
+          <rect x="280" y="5" width="140" height="36" rx="8" fill="#4a235a"/>
+          <text x="350" y="28" text-anchor="middle" fill="#c39bd3" font-weight="bold" font-size="13">«interface» Iterable</text>
+          <!-- Collection -->
+          <rect x="280" y="58" width="140" height="36" rx="8" fill="#6c3483"/>
+          <text x="350" y="81" text-anchor="middle" fill="#e8daef" font-weight="bold" font-size="13">«interface» Collection</text>
+          <line x1="350" y1="41" x2="350" y2="58" stroke="#c39bd3" stroke-width="1.5" marker-end="url(#arr)"/>
+          <!-- LIST -->
+          <rect x="60" y="118" width="120" height="34" rx="8" fill="#154360"/>
+          <text x="120" y="140" text-anchor="middle" fill="#7fb3d3" font-weight="bold" font-size="12">«i/f» List</text>
+          <!-- SET -->
+          <rect x="290" y="118" width="120" height="34" rx="8" fill="#0b5345"/>
+          <text x="350" y="140" text-anchor="middle" fill="#76d7c4" font-weight="bold" font-size="12">«i/f» Set</text>
+          <!-- QUEUE -->
+          <rect x="520" y="118" width="120" height="34" rx="8" fill="#4a3728"/>
+          <text x="580" y="140" text-anchor="middle" fill="#f0b27a" font-weight="bold" font-size="12">«i/f» Queue</text>
+          <!-- Lines from Collection -->
+          <line x1="320" y1="94" x2="120" y2="118" stroke="#9b59b6" stroke-width="1.5"/>
+          <line x1="350" y1="94" x2="350" y2="118" stroke="#9b59b6" stroke-width="1.5"/>
+          <line x1="380" y1="94" x2="580" y2="118" stroke="#9b59b6" stroke-width="1.5"/>
+          <!-- List Impl -->
+          <rect x="10" y="178" width="90" height="30" rx="6" fill="#1a5276"/>
+          <text x="55" y="198" text-anchor="middle" fill="white" font-size="11">ArrayList</text>
+          <rect x="108" y="178" width="90" height="30" rx="6" fill="#1a5276"/>
+          <text x="153" y="198" text-anchor="middle" fill="white" font-size="11">LinkedList</text>
+          <line x1="55" y1="178" x2="100" y2="152" stroke="#5dade2" stroke-width="1"/>
+          <line x1="153" y1="178" x2="130" y2="152" stroke="#5dade2" stroke-width="1"/>
+          <!-- Impl label -->
+          <text x="55" y="220" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">ordered, dups</text>
+          <text x="153" y="220" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">doubly linked</text>
+          <!-- Set Impl -->
+          <rect x="250" y="178" width="90" height="30" rx="6" fill="#0e6655"/>
+          <text x="295" y="198" text-anchor="middle" fill="white" font-size="11">HashSet</text>
+          <rect x="348" y="178" width="90" height="30" rx="6" fill="#0e6655"/>
+          <text x="393" y="198" text-anchor="middle" fill="white" font-size="11">TreeSet</text>
+          <line x1="295" y1="178" x2="330" y2="152" stroke="#1abc9c" stroke-width="1"/>
+          <line x1="393" y1="178" x2="368" y2="152" stroke="#1abc9c" stroke-width="1"/>
+          <text x="295" y="220" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">no order/dups</text>
+          <text x="393" y="220" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">sorted set</text>
+          <!-- Queue Impl -->
+          <rect x="476" y="178" width="90" height="30" rx="6" fill="#7e5109"/>
+          <text x="521" y="198" text-anchor="middle" fill="white" font-size="11">PriorityQueue</text>
+          <rect x="574" y="178" width="90" height="30" rx="6" fill="#7e5109"/>
+          <text x="619" y="198" text-anchor="middle" fill="white" font-size="11">ArrayDeque</text>
+          <line x1="521" y1="178" x2="560" y2="152" stroke="#f39c12" stroke-width="1"/>
+          <line x1="619" y1="178" x2="600" y2="152" stroke="#f39c12" stroke-width="1"/>
+          <!-- MAP separate -->
+          <rect x="210" y="245" width="120" height="30" rx="8" fill="#7e1e0e"/>
+          <text x="270" y="265" text-anchor="middle" fill="#f1948a" font-weight="bold" font-size="12">«i/f» Map</text>
+          <rect x="345" y="245" width="90" height="30" rx="6" fill="#922b21"/>
+          <text x="390" y="265" text-anchor="middle" fill="white" font-size="11">HashMap</text>
+          <rect x="445" y="245" width="90" height="30" rx="6" fill="#922b21"/>
+          <text x="490" y="265" text-anchor="middle" fill="white" font-size="11">TreeMap</text>
+          <line x1="335" y1="260" x2="345" y2="260" stroke="#e74c3c" stroke-width="1"/>
+          <line x1="435" y1="260" x2="445" y2="260" stroke="#e74c3c" stroke-width="1"/>
+          <text x="100" y="262" fill="rgba(255,255,255,0.5)" font-size="10">* Map is NOT Collection</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="card" id="q11">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">11</div>
+      <div class="q-text">HashMap vs Hashtable vs ConcurrentHashMap — differences?</div>
+      <span class="q-badge badge-hot">🔥 Most Asked</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Feature</th><th>HashMap</th><th>Hashtable</th><th>ConcurrentHashMap</th></tr>
+        <tr><td>Thread-safe</td><td>❌ No</td><td>✅ Yes (synchronized)</td><td>✅ Yes (segment locks)</td></tr>
+        <tr><td>Null key</td><td>✅ 1 null key</td><td>❌ No</td><td>❌ No</td></tr>
+        <tr><td>Performance</td><td>⚡ Fastest</td><td>🐌 Slow (full lock)</td><td>🚀 Fast (partial lock)</td></tr>
+        <tr><td>Legacy</td><td>Java 2</td><td>Java 1.0 (legacy)</td><td>Java 5+</td></tr>
+        <tr><td>Preferred when</td><td>Single thread</td><td>Avoid (use CHM instead)</td><td>Multi-thread</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Internal working of HashMap</div></div>
+        <pre><span class="cm">// HashMap uses array of buckets (Node[])
+// hash(key) → index → linked list / treeify (Java 8)
+// Default capacity: 16, Load Factor: 0.75
+// Treeify threshold: 8 (LinkedList → Red-Black Tree)</span>
+Map&lt;String, Integer&gt; map = <span class="kw">new</span> HashMap&lt;&gt;();
+map.put(<span class="str">"key"</span>, <span class="num">1</span>);  <span class="cm">// hash("key") % 16 → bucket index</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="card" id="q12">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">12</div>
+      <div class="q-text">What is the difference between ArrayList and LinkedList?</div>
+      <span class="q-badge badge-mid">⭐ Common</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Operation</th><th>ArrayList</th><th>LinkedList</th></tr>
+        <tr><td>Internal structure</td><td>Dynamic array</td><td>Doubly linked list</td></tr>
+        <tr><td>get(index)</td><td>O(1) ⚡</td><td>O(n) 🐌</td></tr>
+        <tr><td>add/remove at middle</td><td>O(n) 🐌</td><td>O(1) ⚡ (with iterator)</td></tr>
+        <tr><td>Memory</td><td>Less (no pointers)</td><td>More (prev + next refs)</td></tr>
+        <tr><td>Use when</td><td>Frequent reads</td><td>Frequent insert/delete</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="card" id="q13">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#8e44ad,#6c3483)">13</div>
+      <div class="q-text">What is the difference between Comparable and Comparator?</div>
+      <span class="q-badge badge-mid">⭐ Common</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Feature</th><th>Comparable</th><th>Comparator</th></tr>
+        <tr><td>Package</td><td>java.lang</td><td>java.util</td></tr>
+        <tr><td>Method</td><td>compareTo(T o)</td><td>compare(T o1, T o2)</td></tr>
+        <tr><td>Modifies class?</td><td>✅ Yes (implements)</td><td>❌ No (external)</td></tr>
+        <tr><td>Sort logic</td><td>Natural ordering</td><td>Custom ordering</td></tr>
+        <tr><td>Multiple sorts</td><td>❌ Only one</td><td>✅ Multiple comparators</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java 8 Lambda Comparator</div></div>
+        <pre>list.sort(Comparator.comparing(Employee::getSalary)
+                   .thenComparing(Employee::getName));
+<span class="cm">// Chaining multiple comparators with Java 8!</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Collections -->
+
+<!-- ═══════════════════════════════════════ 4. Exception Handling -->
+<div class="section" id="exceptions">
+  <div class="section-header s4">
+    <div class="section-icon">⚠️</div>
+    <div>
+      <div class="section-title">Exception Handling</div>
+      <div class="section-subtitle">Checked vs Unchecked, Custom Exceptions, best practices</div>
+    </div>
+    <div class="section-count">6 Q</div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="card" id="q14">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e67e22,#ca6f1e)">14</div>
+      <div class="q-text">What is the difference between Checked and Unchecked Exceptions?</div>
+      <span class="q-badge badge-hot">🔥 Must Know</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 680 200" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <!-- Root -->
+          <rect x="270" y="5" width="140" height="34" rx="8" fill="#2d1a0a"/>
+          <text x="340" y="27" text-anchor="middle" fill="#f0b27a" font-weight="bold" font-size="13">Throwable</text>
+          <!-- Exception -->
+          <rect x="120" y="60" width="130" height="34" rx="8" fill="#3d2208"/>
+          <text x="185" y="82" text-anchor="middle" fill="#f39c12" font-weight="bold" font-size="12">Exception</text>
+          <!-- Error -->
+          <rect x="430" y="60" width="130" height="34" rx="8" fill="#3d0808"/>
+          <text x="495" y="82" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="12">Error</text>
+          <line x1="320" y1="39" x2="185" y2="60" stroke="#f5a623" stroke-width="1.5"/>
+          <line x1="360" y1="39" x2="495" y2="60" stroke="#e74c3c" stroke-width="1.5"/>
+          <!-- Checked -->
+          <rect x="10" y="120" width="160" height="34" rx="8" fill="#1a3a08" stroke="#52be80" stroke-width="1.5"/>
+          <text x="90" y="142" text-anchor="middle" fill="#52be80" font-weight="bold" font-size="12">Checked Exceptions</text>
+          <!-- Unchecked -->
+          <rect x="190" y="120" width="160" height="34" rx="8" fill="#3d2208" stroke="#f39c12" stroke-width="1.5"/>
+          <text x="270" y="142" text-anchor="middle" fill="#f39c12" font-weight="bold" font-size="12">Unchecked (RuntimeEx)</text>
+          <!-- Examples Checked -->
+          <text x="90" y="178" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">IOException, SQLException</text>
+          <text x="90" y="194" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">ClassNotFoundException</text>
+          <!-- Examples Unchecked -->
+          <text x="270" y="178" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">NullPointerException</text>
+          <text x="270" y="194" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">ArrayIndexOutOfBoundsEx</text>
+          <!-- Error examples -->
+          <text x="495" y="116" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">OutOfMemoryError</text>
+          <text x="495" y="132" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">StackOverflowError</text>
+          <text x="495" y="148" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">(JVM problems - don't catch)</text>
+          <line x1="155" y1="94" x2="90" y2="120" stroke="#52be80" stroke-width="1"/>
+          <line x1="185" y1="94" x2="270" y2="120" stroke="#f39c12" stroke-width="1"/>
+        </svg>
+      </div>
+      <table class="compare-table">
+        <tr><th>Feature</th><th>Checked</th><th>Unchecked (RuntimeException)</th></tr>
+        <tr><td>Checked at</td><td>Compile time</td><td>Runtime</td></tr>
+        <tr><td>Must handle?</td><td>✅ Yes (try-catch or throws)</td><td>❌ No (optional)</td></tr>
+        <tr><td>Examples</td><td>IOException, SQLException</td><td>NPE, ArrayIndexOutOfBounds</td></tr>
+        <tr><td>Cause</td><td>External (file, DB)</td><td>Programming bugs</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="card" id="q15">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e67e22,#ca6f1e)">15</div>
+      <div class="q-text">How do you create a Custom Exception in Java?</div>
+      <span class="q-badge badge-mid">⭐ Common</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Custom Exception</div></div>
+        <pre><span class="cm">// Custom Checked Exception</span>
+<span class="kw">class</span> <span class="cls">InsufficientFundsException</span> <span class="kw">extends</span> <span class="cls">Exception</span> {
+    <span class="kw">private double</span> amount;
+    
+    <span class="kw">public</span> <span class="fn">InsufficientFundsException</span>(<span class="kw">double</span> amount) {
+        <span class="kw">super</span>(<span class="str">"Insufficient funds: need "</span> + amount);
+        <span class="kw">this</span>.amount = amount;
+    }
+    <span class="kw">public double</span> <span class="fn">getAmount</span>() { <span class="kw">return</span> amount; }
+}
+
+<span class="cm">// Usage</span>
+<span class="kw">class</span> <span class="cls">BankAccount</span> {
+    <span class="kw">public void</span> <span class="fn">withdraw</span>(<span class="kw">double</span> amount) <span class="kw">throws</span> <span class="cls">InsufficientFundsException</span> {
+        <span class="kw">if</span> (amount > balance) <span class="kw">throw new</span> <span class="cls">InsufficientFundsException</span>(amount);
+        balance -= amount;
+    }
+}</pre>
+      </div>
+      <div class="tip-box"><strong>💡 Best Practice:</strong> Extend <code>Exception</code> for checked; extend <code>RuntimeException</code> for unchecked. Always provide a message and cause constructor.</div>
+    </div>
+  </div>
+
+  <!-- Q16 Try-with-resources -->
+  <div class="card" id="q16">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#e67e22,#ca6f1e)">16</div>
+      <div class="q-text">What is try-with-resources? Why is it preferred?</div>
+      <span class="q-badge badge-mid">⭐ Java 7+</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">Try-with-resources (Java 7+) automatically closes resources that implement <strong>AutoCloseable</strong>, eliminating boilerplate and preventing resource leaks.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Before vs After</div></div>
+        <pre><span class="cm">// BEFORE (error-prone)</span>
+<span class="cls">Connection</span> conn = <span class="kw">null</span>;
+<span class="kw">try</span> {
+    conn = <span class="fn">getConnection</span>();
+    <span class="cm">// use connection</span>
+} <span class="kw">finally</span> {
+    <span class="kw">if</span> (conn != <span class="kw">null</span>) conn.close(); <span class="cm">// easy to forget!</span>
+}
+
+<span class="cm">// AFTER - try-with-resources (preferred ✅)</span>
+<span class="kw">try</span> (<span class="cls">Connection</span> conn = <span class="fn">getConnection</span>();
+     <span class="cls">PreparedStatement</span> ps = conn.prepareStatement(sql)) {
+    <span class="cm">// both closed automatically in reverse order</span>
+} <span class="kw">catch</span> (SQLException e) { ... }</pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Exceptions -->
+
+<!-- ═══════════════════════════════════════ 5. Multithreading -->
+<div class="section" id="multithreading">
+  <div class="section-header s5">
+    <div class="section-icon">🔄</div>
+    <div>
+      <div class="section-title">Multithreading & Concurrency</div>
+      <div class="section-subtitle">Thread lifecycle, synchronization, executor framework</div>
+    </div>
+    <div class="section-count">8 Q</div>
+  </div>
+
+  <!-- Q17 Thread lifecycle -->
+  <div class="card" id="q17">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#16a085,#0d6b5e)">17</div>
+      <div class="q-text">Explain the Thread Lifecycle in Java.</div>
+      <span class="q-badge badge-hot">🔥 Must Know</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <defs>
+            <marker id="arrowT" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#16a085"/>
+            </marker>
+          </defs>
+          <!-- States -->
+          <rect x="10" y="40" width="100" height="36" rx="8" fill="#0d3a30"/>
+          <text x="60" y="63" text-anchor="middle" fill="#1abc9c" font-weight="bold" font-size="12">NEW</text>
+          <rect x="140" y="40" width="100" height="36" rx="8" fill="#0d3a30"/>
+          <text x="190" y="63" text-anchor="middle" fill="#1abc9c" font-weight="bold" font-size="12">RUNNABLE</text>
+          <rect x="270" y="40" width="100" height="36" rx="8" fill="#1a4a0d"/>
+          <text x="320" y="63" text-anchor="middle" fill="#52be80" font-weight="bold" font-size="12">RUNNING</text>
+          <rect x="400" y="10" width="120" height="36" rx="8" fill="#3a0d0d"/>
+          <text x="460" y="33" text-anchor="middle" fill="#e74c3c" font-weight="bold" font-size="11">BLOCKED/WAITING</text>
+          <rect x="570" y="40" width="100" height="36" rx="8" fill="#2a2a0d"/>
+          <text x="620" y="63" text-anchor="middle" fill="#f39c12" font-weight="bold" font-size="12">TERMINATED</text>
+          <!-- Arrows -->
+          <line x1="110" y1="58" x2="140" y2="58" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrowT)"/>
+          <line x1="240" y1="58" x2="270" y2="58" stroke="#16a085" stroke-width="1.5" marker-end="url(#arrowT)"/>
+          <line x1="370" y1="50" x2="400" y2="38" stroke="#e74c3c" stroke-width="1.5"/>
+          <line x1="460" y1="46" x2="290" y2="58" stroke="#f39c12" stroke-width="1.2" stroke-dasharray="4,2"/>
+          <line x1="370" y1="66" x2="570" y2="66" stroke="#f39c12" stroke-width="1.5" marker-end="url(#arrowT)"/>
+          <!-- Labels -->
+          <text x="125" y="52" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">start()</text>
+          <text x="255" y="52" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">CPU given</text>
+          <text x="470" y="58" text-anchor="middle" fill="#f39c12" font-size="9">sleep/wait/block</text>
+          <text x="470" y="105" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">notified/interrupted</text>
+          <text x="460" y="90" text-anchor="middle" fill="rgba(255,255,255,0.3)" font-size="9">↑ re-enters RUNNABLE</text>
+          <text x="465" y="76" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="9">───────────────────</text>
+        </svg>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Creating Threads (2 ways)</div></div>
+        <pre><span class="cm">// Way 1: Extend Thread</span>
+<span class="kw">class</span> <span class="cls">MyThread</span> <span class="kw">extends</span> <span class="cls">Thread</span> {
+    <span class="kw">public void</span> <span class="fn">run</span>() { System.out.println(<span class="str">"Running"</span>); }
+}
+<span class="kw">new</span> <span class="cls">MyThread</span>().start();  <span class="cm">// Always call start(), NOT run()</span>
+
+<span class="cm">// Way 2: Implement Runnable (preferred ✅)</span>
+<span class="cls">Runnable</span> r = () -> System.out.println(<span class="str">"Lambda thread"</span>);
+<span class="kw">new</span> <span class="cls">Thread</span>(r).start();
+
+<span class="cm">// Way 3: ExecutorService (production code)</span>
+<span class="cls">ExecutorService</span> pool = <span class="cls">Executors</span>.newFixedThreadPool(<span class="num">4</span>);
+pool.submit(() -> processTask());</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q18 synchronized -->
+  <div class="card" id="q18">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#16a085,#0d6b5e)">18</div>
+      <div class="q-text">What is synchronized keyword? What is a deadlock?</div>
+      <span class="q-badge badge-hot">🔥 Critical</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text"><strong>synchronized</strong> ensures that only one thread can execute a block/method at a time, preventing race conditions.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre><span class="cm">// Synchronized method</span>
+<span class="kw">public synchronized void</span> <span class="fn">increment</span>() { count++; }
+
+<span class="cm">// Synchronized block (preferred — more granular)</span>
+<span class="kw">public void</span> <span class="fn">increment</span>() {
+    <span class="kw">synchronized</span>(<span class="kw">this</span>) { count++; }
+}
+
+<span class="cm">// Deadlock scenario</span>
+<span class="cm">// Thread A holds Lock1, waits for Lock2</span>
+<span class="cm">// Thread B holds Lock2, waits for Lock1 → DEADLOCK!</span>
+<span class="cm">// Fix: Always acquire locks in same order, use tryLock(), timeouts</span></pre>
+      </div>
+      <div class="tip-box"><strong>💡 Interview Tip:</strong> Prefer <code>java.util.concurrent</code> (ReentrantLock, AtomicInteger) over raw synchronized blocks for production code. Use <code>volatile</code> for simple flag variables.</div>
+    </div>
+  </div>
+
+  <!-- Q19 volatile -->
+  <div class="card" id="q19">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#16a085,#0d6b5e)">19</div>
+      <div class="q-text">What is the volatile keyword in Java?</div>
+      <span class="q-badge badge-adv">🟢 Advanced</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">The <strong>volatile</strong> keyword ensures that reads/writes to a variable are directly from/to main memory, preventing thread-local caching issues (visibility guarantee). It does NOT ensure atomicity.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java</div></div>
+        <pre><span class="kw">class</span> <span class="cls">StopThread</span> {
+    <span class="kw">private volatile boolean</span> stopped = <span class="kw">false</span>;  <span class="cm">// visible to all threads</span>
+    
+    <span class="kw">public void</span> <span class="fn">stop</span>() { stopped = <span class="kw">true</span>; }
+    <span class="kw">public void</span> <span class="fn">run</span>() {
+        <span class="kw">while</span> (!stopped) { <span class="cm">// reads from main memory every iteration</span>
+            doWork();
+        }
+    }
+}
+<span class="cm">// For compound operations (i++), use AtomicInteger instead</span>
+<span class="cls">AtomicInteger</span> counter = <span class="kw">new</span> <span class="cls">AtomicInteger</span>(<span class="num">0</span>);
+counter.incrementAndGet(); <span class="cm">// atomic & thread-safe</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Multithreading -->
+
+<!-- ═══════════════════════════════════════ 6. Java 8+ -->
+<div class="section" id="java8">
+  <div class="section-header s6">
+    <div class="section-icon">🚀</div>
+    <div>
+      <div class="section-title">Java 8+ Features</div>
+      <div class="section-subtitle">Lambda, Streams, Optional, Functional Interfaces — heavily tested</div>
+    </div>
+    <div class="section-count">8 Q</div>
+  </div>
+
+  <!-- Q20 Lambda -->
+  <div class="card" id="q20">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#f5a623,#e67e22)">20</div>
+      <div class="q-text">What are Lambda Expressions and Functional Interfaces?</div>
+      <span class="q-badge badge-hot">🔥 Java 8 Core</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text">A <strong>Lambda Expression</strong> is an anonymous function (no name, no class). A <strong>Functional Interface</strong> has exactly ONE abstract method and can be used as a lambda target.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java 8 — Built-in Functional Interfaces</div></div>
+        <pre><span class="cm">// Predicate&lt;T&gt; — takes T, returns boolean</span>
+Predicate&lt;String&gt; isEmpty = s -> s.isEmpty();
+
+<span class="cm">// Function&lt;T, R&gt; — takes T, returns R</span>
+Function&lt;String, Integer&gt; length = s -> s.length();
+
+<span class="cm">// Consumer&lt;T&gt; — takes T, returns void</span>
+Consumer&lt;String&gt; print = s -> System.out.println(s);
+
+<span class="cm">// Supplier&lt;T&gt; — takes nothing, returns T</span>
+Supplier&lt;String&gt; greeting = () -> <span class="str">"Hello!"</span>;
+
+<span class="cm">// BiFunction&lt;T, U, R&gt; — two inputs, one output</span>
+BiFunction&lt;Integer, Integer, Integer&gt; add = (a, b) -> a + b;</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q21 Streams -->
+  <div class="card" id="q21">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#f5a623,#e67e22)">21</div>
+      <div class="q-text">Explain the Stream API in Java 8. Intermediate vs Terminal operations?</div>
+      <span class="q-badge badge-hot">🔥 Critical</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="diagram">
+        <svg viewBox="0 0 700 100" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:700px">
+          <rect x="5" y="20" width="100" height="60" rx="8" fill="#2a1a0a"/>
+          <text x="55" y="47" text-anchor="middle" fill="#f5a623" font-weight="bold" font-size="11">Data Source</text>
+          <text x="55" y="65" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">List/Array/Set</text>
+          <text x="115" y="54" fill="#f5a623" font-size="18">→</text>
+          <rect x="130" y="20" width="90" height="60" rx="8" fill="#0a2a1a"/>
+          <text x="175" y="47" text-anchor="middle" fill="#27ae60" font-weight="bold" font-size="11">filter()</text>
+          <text x="175" y="65" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">intermediate</text>
+          <text x="230" y="54" fill="#f5a623" font-size="18">→</text>
+          <rect x="245" y="20" width="90" height="60" rx="8" fill="#0a2a1a"/>
+          <text x="290" y="47" text-anchor="middle" fill="#27ae60" font-weight="bold" font-size="11">map()</text>
+          <text x="290" y="65" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">intermediate</text>
+          <text x="345" y="54" fill="#f5a623" font-size="18">→</text>
+          <rect x="360" y="20" width="90" height="60" rx="8" fill="#0a2a1a"/>
+          <text x="405" y="47" text-anchor="middle" fill="#27ae60" font-weight="bold" font-size="11">sorted()</text>
+          <text x="405" y="65" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">intermediate</text>
+          <text x="460" y="54" fill="#f5a623" font-size="18">→</text>
+          <rect x="475" y="20" width="110" height="60" rx="8" fill="#2a0a0a" stroke="#e94560" stroke-width="1.5"/>
+          <text x="530" y="47" text-anchor="middle" fill="#e94560" font-weight="bold" font-size="11">collect()</text>
+          <text x="530" y="65" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9">TERMINAL</text>
+          <text x="350" y="12" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="10">← Lazy (not executed until terminal) →</text>
+        </svg>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java 8 — Stream Pipeline</div></div>
+        <pre>List&lt;String&gt; names = Arrays.asList(<span class="str">"Alice"</span>, <span class="str">"Bob"</span>, <span class="str">"Charlie"</span>, <span class="str">"Anna"</span>);
+
+List&lt;String&gt; result = names.stream()
+    .filter(n -> n.startsWith(<span class="str">"A"</span>))       <span class="cm">// intermediate</span>
+    .map(String::toUpperCase)              <span class="cm">// intermediate</span>
+    .sorted()                              <span class="cm">// intermediate</span>
+    .collect(Collectors.toList());         <span class="cm">// terminal</span>
+
+<span class="cm">// Other terminal ops: forEach, reduce, count, findFirst, anyMatch</span>
+<span class="kw">long</span> count = names.stream().filter(n -> n.length() > <span class="num">3</span>).count();
+<span class="kw">int</span> totalLen = names.stream().mapToInt(String::length).sum();</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q22 Optional -->
+  <div class="card" id="q22">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#f5a623,#e67e22)">22</div>
+      <div class="q-text">What is Optional in Java 8? Why is it used?</div>
+      <span class="q-badge badge-new">🔵 Java 8+</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="answer-text"><strong>Optional&lt;T&gt;</strong> is a container that may or may not contain a non-null value. It's designed to avoid <code>NullPointerException</code> and make code more expressive.</div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Optional Examples</div></div>
+        <pre><span class="cm">// Creation</span>
+Optional&lt;String&gt; opt1 = Optional.of(<span class="str">"hello"</span>);      <span class="cm">// non-null value</span>
+Optional&lt;String&gt; opt2 = Optional.ofNullable(getName()); <span class="cm">// may be null</span>
+Optional&lt;String&gt; opt3 = Optional.empty();            <span class="cm">// empty</span>
+
+<span class="cm">// Usage</span>
+String result = opt2
+    .filter(s -> s.length() > <span class="num">3</span>)
+    .map(String::toUpperCase)
+    .orElse(<span class="str">"DEFAULT"</span>);  <span class="cm">// if empty, return default</span>
+
+opt2.ifPresent(s -> System.out.println(s)); <span class="cm">// only if present</span>
+opt2.orElseThrow(() -> <span class="kw">new</span> <span class="cls">RuntimeException</span>(<span class="str">"Not found"</span>));</pre>
+      </div>
+      <div class="tip-box"><strong>💡 Best Practice:</strong> Don't use Optional as method parameters or fields — only as return types. Don't call <code>get()</code> without <code>isPresent()</code> check.</div>
+    </div>
+  </div>
+
+  <!-- Q23 Default Methods -->
+  <div class="card" id="q23">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#f5a623,#e67e22)">23</div>
+      <div class="q-text">What are default and static methods in interfaces (Java 8)?</div>
+      <span class="q-badge badge-new">🔵 Java 8</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java 8</div></div>
+        <pre><span class="kw">interface</span> <span class="cls">Vehicle</span> {
+    <span class="kw">void</span> <span class="fn">start</span>(); <span class="cm">// abstract (must implement)</span>
+    
+    <span class="kw">default void</span> <span class="fn">fuelType</span>() {  <span class="cm">// default — has implementation</span>
+        System.out.println(<span class="str">"Petrol"</span>); <span class="cm">// can be overridden</span>
+    }
+    
+    <span class="kw">static void</span> <span class="fn">description</span>() {  <span class="cm">// static — belongs to interface</span>
+        System.out.println(<span class="str">"A mode of transport"</span>);
+    }
+}
+<span class="cm">// Allows adding new methods to interfaces without breaking existing impls</span></pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Java 8 -->
+
+<!-- ═══════════════════════════════════════ 7. Strings -->
+<div class="section" id="strings">
+  <div class="section-header s7">
+    <div class="section-icon">🔤</div>
+    <div>
+      <div class="section-title">Strings & Immutability</div>
+      <div class="section-subtitle">String pool, StringBuilder, immutability — always asked</div>
+    </div>
+    <div class="section-count">7 Q</div>
+  </div>
+
+  <!-- Q24 String immutable -->
+  <div class="card" id="q24">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#6c5ce7,#4a3490)">24</div>
+      <div class="q-text">Why is String immutable in Java?</div>
+      <span class="q-badge badge-hot">🔥 Classic</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <div class="key-points">
+        <h4>🔑 Reasons for String Immutability</h4>
+        <ul>
+          <li><strong>String Pool:</strong> Multiple references can share the same literal safely</li>
+          <li><strong>Security:</strong> Class names, file paths, DB URLs can't be altered mid-execution</li>
+          <li><strong>Thread Safety:</strong> Immutable objects are inherently safe for concurrent use</li>
+          <li><strong>HashCode Caching:</strong> HashMap keys must be stable — String caches hashCode</li>
+        </ul>
+      </div>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — String Pool</div></div>
+        <pre>String a = <span class="str">"hello"</span>;   <span class="cm">// → String Pool</span>
+String b = <span class="str">"hello"</span>;   <span class="cm">// → same Pool reference</span>
+String c = <span class="kw">new</span> String(<span class="str">"hello"</span>); <span class="cm">// → new Heap object</span>
+
+a == b;  <span class="cm">// true  (same pool ref)</span>
+a == c;  <span class="cm">// false (different object)</span>
+a.equals(c); <span class="cm">// true  (same content)</span>
+
+a.intern() == c.intern(); <span class="cm">// true (intern() returns pool ref)</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Q25 String vs StringBuilder vs StringBuffer -->
+  <div class="card" id="q25">
+    <div class="card-header" onclick="toggleCard(this)">
+      <div class="q-num" style="background:linear-gradient(135deg,#6c5ce7,#4a3490)">25</div>
+      <div class="q-text">String vs StringBuilder vs StringBuffer — when to use each?</div>
+      <span class="q-badge badge-hot">🔥 Must Know</span>
+      <span class="toggle-icon">+</span>
+    </div>
+    <div class="card-body">
+      <table class="compare-table">
+        <tr><th>Feature</th><th>String</th><th>StringBuilder</th><th>StringBuffer</th></tr>
+        <tr><td>Mutable</td><td>❌ No</td><td>✅ Yes</td><td>✅ Yes</td></tr>
+        <tr><td>Thread-safe</td><td>✅ Yes</td><td>❌ No</td><td>✅ Yes (synchronized)</td></tr>
+        <tr><td>Performance</td><td>🐌 Slow (concatenation)</td><td>⚡ Fastest</td><td>🚶 Slower than SB</td></tr>
+        <tr><td>Use when</td><td>Fixed/constant text</td><td>Single-thread manipulation</td><td>Multi-thread manipulation</td></tr>
+      </table>
+      <div class="code-block">
+        <div class="code-header"><div class="code-dot dot-red"></div><div class="code-dot dot-yellow"></div><div class="code-dot dot-green"></div><div class="code-lang">Java — Concatenation Performance</div></div>
+        <pre><span class="cm">// BAD: creates 1000 String objects (n² complexity)</span>
+String s = <span class="str">""</span>;
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;<span class="num">1000</span>; i++) s += i; <span class="cm">// avoid!</span>
+
+<span class="cm">// GOOD: StringBuilder is O(n)</span>
+StringBuilder sb = <span class="kw">new</span> StringBuilder();
+<span class="kw">for</span>(<span class="kw">int</span> i=<span class="num">0</span>; i&lt;<span class="num">1000</span>; i++) sb.append(i);
+String result = sb.toString();</pre>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end Strings -->
+
+<!-- QUICK REFERENCE TABLE -->
+<div class="section">
+  <div class="section-header" style="background:linear-gradient(135deg,#1a1a2e,#2d2d5e)">
+    <div class="section-icon">📋</div>
+    <div>
+      <div class="section-title">Quick Reference — Topic Frequency</div>
+      <div class="section-subtitle">Based on 2024-2025 interview data from top companies</div>
+    </div>
+  </div>
+  <div class="card open">
+    <div class="card-body" style="display:block">
+      <table class="compare-table">
+        <tr><th>Topic</th><th>Frequency</th><th>Difficulty</th><th>Companies</th></tr>
+        <tr><td>OOP Pillars</td><td>🔥🔥🔥🔥🔥</td><td>Easy-Medium</td><td>All</td></tr>
+        <tr><td>HashMap internals</td><td>🔥🔥🔥🔥🔥</td><td>Medium</td><td>Amazon, Google</td></tr>
+        <tr><td>Java 8 Streams</td><td>🔥🔥🔥🔥🔥</td><td>Medium-Hard</td><td>All modern</td></tr>
+        <tr><td>JVM/GC</td><td>🔥🔥🔥🔥</td><td>Medium-Hard</td><td>Senior roles</td></tr>
+        <tr><td>Multithreading</td><td>🔥🔥🔥🔥</td><td>Hard</td><td>Backend roles</td></tr>
+        <tr><td>String immutability</td><td>🔥🔥🔥🔥</td><td>Easy</td><td>All</td></tr>
+        <tr><td>Exception Handling</td><td>🔥🔥🔥</td><td>Easy-Medium</td><td>All</td></tr>
+        <tr><td>Design Patterns</td><td>🔥🔥🔥</td><td>Medium</td><td>Senior roles</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- end container -->
+
+<footer>
+  <p>🔥 <strong>Core Java Interview Questions 2025</strong> — Prepared for Java Full-Stack Developers</p>
+  <p style="margin-top:8px">Sources: GeeksforGeeks, InterviewBit, Edureka, DigitalOcean, HackrIO</p>
+  <p style="margin-top:8px; color:rgba(255,255,255,0.3); font-size:11px">Practice daily. Build projects. Read source code.</p>
+</footer>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+function toggleCard(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTop');
+  btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+});
+
+// Open all Q on load except the first
+document.querySelectorAll('.card').forEach((c,i) => {
+  if(i > 0) c.classList.remove('open');
+});
+</script>
+</body>
+</html>
